@@ -3,8 +3,15 @@ set -euo pipefail
 
 APP_DIR="/opt/spurring"
 BRANCH="${DEPLOY_BRANCH:-main}"
+LOCK_FILE="/var/lock/spurring-deploy.lock"
 
 cd "$APP_DIR"
+
+exec 9>"$LOCK_FILE"
+if ! flock -n 9; then
+  echo "Deploy already running, exiting"
+  exit 0
+fi
 
 echo "==> Fetching $BRANCH"
 git fetch origin "$BRANCH"
