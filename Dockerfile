@@ -2,6 +2,8 @@ FROM node:20-alpine
 
 WORKDIR /app
 
+RUN apk add --no-cache libc6-compat openssl curl
+
 COPY . .
 
 RUN npm install --legacy-peer-deps
