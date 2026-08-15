@@ -16,6 +16,7 @@ fi
 echo "==> Fetching $BRANCH"
 git fetch origin "$BRANCH"
 git reset --hard "origin/$BRANCH"
+chmod +x deploy.sh scripts/*.sh 2>/dev/null || true
 
 echo "==> Building and restarting containers"
 if docker compose version >/dev/null 2>&1; then
